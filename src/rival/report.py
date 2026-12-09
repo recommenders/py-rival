@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 def _fmt(value: Any) -> str:
     if value is None or (isinstance(value, float) and pd.isna(value)):
-        return "–"
+        return "-"
     if isinstance(value, float):
         return f"{value:.4f}"
     return str(value)
@@ -75,7 +75,7 @@ def _ranking_section(protocol: dict) -> list[str]:
     return [
         "## Relevance and ranking",
         "",
-        f"- Relevant: test interactions with relevance ≥ {protocol['relevance_threshold']:g}",
+        f"- Relevant: test interactions with relevance >= {protocol['relevance_threshold']:g}",
         f"- Repeated test interactions: {protocol['test_duplicates']}",
         f"- Ties: {ties}",
         f"- Duplicated recommendations: {protocol['duplicates']}",
@@ -121,7 +121,7 @@ def protocol_card(results: Sequence[Result], title: str | None = None) -> str:
     lines = [
         f"# {title or 'Evaluation protocol card'}",
         "",
-        f"Protocol fingerprint `{first.fingerprint}` · RiVal {__version__}",
+        f"Protocol fingerprint `{first.fingerprint}`, RiVal {__version__}",
         "",
     ]
     lines += _data_section(protocol, diagnostics["data"]) + [""]

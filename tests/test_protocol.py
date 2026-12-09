@@ -181,13 +181,14 @@ def test_card_and_fingerprint(toy):
     a, b = e.evaluate(recs, "A"), e.evaluate(recs.assign(score=-recs.score), "B")
     assert a.fingerprint == b.fingerprint
     card = rival.protocol_card([a, b])
-    for needle in ("AllItems", "relevance ≥ 4", "Diagnostics", "| A |", "| B |", a.fingerprint):
+    for needle in ("AllItems", "relevance >= 4", "Diagnostics", "| A |", "| B |", a.fingerprint):
         assert needle in card
     other = ev(train, test, missing="skip").evaluate(recs)
     assert other.fingerprint != a.fingerprint
     with pytest.raises(ValueError):
         rival.protocol_card([a, other])
     assert '"protocol_fingerprint"' in a.to_json()
+    card.encode("ascii")  # printable on any console, e.g. cp1252 on Windows
 
 
 def test_split_is_recorded_in_card():
